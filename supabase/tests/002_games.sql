@@ -34,7 +34,8 @@ select status from public.join_game(lower(:'join_code')) \gset
 select :'status' = 'pending' as pending \gset
 \if :pending
 \else
-  \echo 'FAIL: approval game should leave A pending' \quit
+  \echo 'FAIL: approval game should leave A pending'
+  select 1/0;
 \endif
 
 select pg_temp.act_as('00000000-0000-0000-0000-0000000000a3');
