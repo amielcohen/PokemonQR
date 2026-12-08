@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PGBIN=${PGBIN:-$(dirname "$(command -v initdb || echo /usr/lib/postgresql/16/bin/initdb)")}
 DIR=$(mktemp -d)
-PORT=${PGPORT_TEST:-54329}
+PORT=${PGPORT_TEST:-$((54000 + RANDOM % 900))}
 trap '"$PGBIN/pg_ctl" -D "$DIR" stop -m fast >/dev/null 2>&1 || true; rm -rf "$DIR"' EXIT
 
 RUN_AS=()

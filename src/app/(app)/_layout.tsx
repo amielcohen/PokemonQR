@@ -53,6 +53,11 @@ export default function AppLayout() {
       <Stack.Screen name="games/new" options={{ title: t('game.create') }} />
       <Stack.Screen name="games/[id]/index" options={{ title: '' }} />
       <Stack.Screen name="games/[id]/edit" options={{ title: t('game.edit') }} />
+      <Stack.Screen name="games/[id]/codes/index" options={{ title: t('codes.title') }} />
+      <Stack.Screen name="games/[id]/codes/[reward]" options={{ title: '' }} />
+      <Stack.Screen name="games/[id]/codes/bulk" options={{ title: t('codes.bulk') }} />
+      <Stack.Screen name="games/[id]/print" options={{ title: t('codes.print') }} />
+      <Stack.Screen name="games/[id]/scan" options={{ title: t('codes.scan') }} />
     </Stack>
   );
 }

@@ -80,6 +80,11 @@ function OrganizerView({ game, members }: { game: Game; members: Member[] }) {
 
       {failed ? <ErrorText>{errorMessage(failed.error)}</ErrorText> : null}
 
+      <Card title={t('codes.title')}>
+        <Button variant="secondary" title={t('codes.manage')} onPress={() => router.push(`/games/${game.id}/codes`)} />
+        <Button variant="ghost" title={t('codes.scan')} onPress={() => router.push(`/games/${game.id}/scan`)} />
+      </Card>
+
       <Card>
         {status === 'draft' && <Button title={t('game.openToPlayers')} busy={open.isPending} onPress={() => open.mutate({ p_game: game.id })} />}
         {(status === 'draft' || status === 'waiting') && (
