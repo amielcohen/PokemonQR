@@ -1,18 +1,20 @@
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Button, Card, Muted } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { effectiveStatus, useMyGames, type Game } from '@/lib/games';
 import { useProfile } from '@/lib/profile';
 import { colors, spacing } from '@/theme';
 
-function Section({ title }: { title: string }) {
+function GameRow({ game, note }: { game: Game; note?: string }) {
   const { t } = useTranslation();
   return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      <Text style={styles.empty}>{t('home.empty')}</Text>
-    </View>
+    <Pressable style={styles.gameRow} onPress={() => router.push(`/games/${game.id}`)} accessibilityRole="button">
+      <Text style={styles.gameName}>{game.name}</Text>
+      <Text style={styles.gameMeta}>{note ?? t(`game.status.${effectiveStatus(game)}`)}</Text>
+    </Pressable>
   );
 }
 
@@ -20,9 +22,18 @@ export default function Home() {
   const { t } = useTranslation();
   const { session } = useAuth();
   const { data: profile } = useProfile(session?.user.id);
+  const games = useMyGames(session?.user.id);
+
+  const organized = games.data?.organized ?? [];
+  const joined = games.data?.joined ?? [];
+  const live = (g: Game) => effectiveStatus(g) !== 'ended';
+  const history = [...organized, ...joined].filter((g) => !live(g));
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.root}
+      contentContainerStyle={styles.content}
+      refreshControl={<RefreshControl refreshing={games.isRefetching} onRefresh={() => { games.refetch(); }} />}>
       <View style={styles.headerRow}>
         <Text style={styles.greeting}>{t('home.greeting', { name: profile?.display_name ?? '' })}</Text>
         <Link href="/settings" asChild>
@@ -32,20 +43,24 @@ export default function Home() {
         </Link>
       </View>
 
-      {/* Game rooms arrive in Phase 1. */}
       <View style={styles.actions}>
-        <View style={[styles.action, styles.disabled]}>
-          <Text style={styles.actionText}>{t('home.createGame')}</Text>
-        </View>
-        <View style={[styles.action, styles.actionAlt, styles.disabled]}>
-          <Text style={styles.actionText}>{t('home.joinGame')}</Text>
-        </View>
+        <View style={{ flex: 1 }}><Button title={t('home.joinGame')} onPress={() => router.push('/join')} /></View>
+        <View style={{ flex: 1 }}><Button variant="secondary" title={t('home.createGame')} onPress={() => router.push('/games/new')} /></View>
       </View>
-      <Text style={styles.empty}>{t('home.comingSoon')}</Text>
 
-      <Section title={t('home.joinedGames')} />
-      <Section title={t('home.managedGames')} />
-      <Section title={t('home.history')} />
+      <Card title={t('home.joinedGames')}>
+        {joined.filter(live).length === 0 ? <Muted>{t('home.empty')}</Muted> :
+          joined.filter(live).map((g) => (
+            <GameRow key={g.id} game={g} note={g.myStatus === 'pending' ? t('game.pendingRequests') : undefined} />
+          ))}
+      </Card>
+      <Card title={t('home.managedGames')}>
+        {organized.filter(live).length === 0 ? <Muted>{t('home.empty')}</Muted> :
+          organized.filter(live).map((g) => <GameRow key={g.id} game={g} />)}
+      </Card>
+      <Card title={t('home.history')}>
+        {history.length === 0 ? <Muted>{t('home.empty')}</Muted> : history.map((g) => <GameRow key={g.id} game={g} />)}
+      </Card>
     </ScrollView>
   );
 }
@@ -57,11 +72,7 @@ const styles = StyleSheet.create({
   greeting: { fontSize: 24, fontWeight: '800', color: colors.text },
   link: { color: colors.red, fontWeight: '700' },
   actions: { flexDirection: 'row', gap: spacing(1.5) },
-  action: { flex: 1, backgroundColor: colors.red, borderRadius: 14, padding: spacing(2), alignItems: 'center' },
-  actionAlt: { backgroundColor: colors.navy },
-  actionText: { color: '#fff', fontWeight: '700' },
-  disabled: { opacity: 0.45 },
-  section: { backgroundColor: colors.card, borderRadius: 16, padding: spacing(2), gap: spacing(1) },
-  sectionTitle: { fontSize: 17, fontWeight: '700', color: colors.text, textAlign: 'left' },
-  empty: { color: colors.muted, textAlign: 'left' },
+  gameRow: { paddingVertical: spacing(1), borderTopWidth: 1, borderColor: colors.border, gap: 2 },
+  gameName: { fontSize: 16, fontWeight: '700', color: colors.text, textAlign: 'left' },
+  gameMeta: { color: colors.muted, textAlign: 'left' },
 });

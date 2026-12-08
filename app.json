@@ -47,7 +47,8 @@
           "cameraPermission": "The camera is used to scan treasure hunt QR codes.",
           "recordAudioAndroid": false
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,
