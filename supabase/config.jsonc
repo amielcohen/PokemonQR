@@ -379,8 +379,9 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // Local development only; the hosted project's Google provider is set in the Supabase dashboard.
       "google": {
-        "enabled": true,
+        "enabled": false,
         "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
         "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
         "redirect_uri": "",
