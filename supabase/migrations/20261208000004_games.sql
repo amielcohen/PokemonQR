@@ -31,7 +31,8 @@ create index games_organizer_idx on public.games (organizer_id);
 
 create table public.game_members (
   game_id uuid not null references public.games (id) on delete cascade,
-  user_id uuid not null references auth.users (id) on delete cascade,
+  -- references profiles (not auth.users) so the API can embed display names
+  user_id uuid not null references public.profiles (user_id) on delete cascade,
   status public.member_status not null,
   score integer not null default 0 check (score >= 0),
   species_count integer not null default 0 check (species_count between 0 and 151),
@@ -292,6 +293,7 @@ begin
     if v_count >= g.max_players then raise exception 'game_full' using errcode = '55000'; end if;
   end if;
 
+  insert into public.profiles (user_id) values (v_uid) on conflict do nothing;
   v_status := case when g.admission = 'open' then 'approved' else 'pending' end;
   insert into public.game_members (game_id, user_id, status, decided_at)
   values (g.id, v_uid, v_status, case when v_status = 'approved' then now() end);

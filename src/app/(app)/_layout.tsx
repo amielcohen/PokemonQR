@@ -49,6 +49,10 @@ export default function AppLayout() {
       }}>
       <Stack.Screen name="index" options={{ title: t('appName') }} />
       <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
+      <Stack.Screen name="join" options={{ title: t('game.join') }} />
+      <Stack.Screen name="games/new" options={{ title: t('game.create') }} />
+      <Stack.Screen name="games/[id]/index" options={{ title: '' }} />
+      <Stack.Screen name="games/[id]/edit" options={{ title: t('game.edit') }} />
     </Stack>
   );
 }
