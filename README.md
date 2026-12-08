@@ -1,56 +1,62 @@
-# Welcome to your Expo app 👋
+# Pokémon Treasure Hunt (working title)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Android-first multiplayer QR treasure hunt. Expo (React Native, TypeScript) app + Supabase (Postgres, Auth, Realtime).
+Product spec: `PRODUCT_SPEC.md` in the project files. Technical plan: see the project's "MVP technical plan" doc.
 
-## Get started
+## Architecture rules
 
-1. Install dependencies
+- Clients **read** through row-level security and **write only through Postgres functions** (`supabase.rpc(...)`).
+  Every game action is one transaction that checks membership, game status and the deadline on server time.
+- The Pokémon catalog lives in `src/catalog/catalog.json`. The same file is bundled in the app and seeded into
+  the database (`scripts/build-catalog-sql.mjs`), so both always agree.
+- Layout must work right-to-left: use `start`/`end`, never `left`/`right`, for margins and positions.
 
-   ```bash
-   npm install
-   ```
+## Project layout
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/app/            screens (Expo Router)
+src/lib/            Supabase client, auth, data hooks
+src/i18n/           English and Hebrew strings, RTL switching
+src/catalog/        151 species, items, evolutions (generated)
+supabase/migrations database schema, policies, server functions
+supabase/tests      SQL tests, run with npm run test:db
+scripts/            catalog generators, DB test runner
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## One-time setup
 
-### Other setup steps
+1. **Supabase project** at https://supabase.com (Free is fine for development; use Pro for load tests).
+   Then: `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.
+2. **Google OAuth client** in Google Cloud Console: APIs & Services > Credentials > Create OAuth client ID,
+   type *Web application*, authorized redirect URI `https://<ref>.supabase.co/auth/v1/callback`.
+   Paste its client ID and secret into Supabase: Authentication > Sign In / Providers > Google.
+3. **Redirect URLs** in Supabase: Authentication > URL Configuration > add `pokemonqr://**`
+   (and `exp://**` while developing).
+4. `cp .env.example .env` and fill in the project URL and publishable (anon) key.
+5. **Expo account** at https://expo.dev, then `npx eas-cli@latest login` and `npx eas-cli@latest init`.
+   Add the two `EXPO_PUBLIC_SUPABASE_*` values as EAS environment variables for the build profiles.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Sign-in uses Supabase's browser OAuth flow, so no Android signing-key SHA-1 has to be registered.
 
-## Learn more
+## Everyday commands
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+npm install
+npx expo start                 # dev server (use a development build, not Expo Go, for RTL reloads)
+npm run typecheck
+npx expo lint
+npm run test:db                # migrations + SQL tests on a throwaway local Postgres
+npm run build:apk              # installable APK via EAS (preview profile)
+npx eas-cli@latest build --platform android --profile development   # dev client APK
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Open decisions
 
-## Join the community
+Rarity values in the catalog are a **draft** (`rarityIsDraft: true`), rule: legendary birds + Mewtwo + Mew are
+legendary; starters' final forms, Gyarados, Lapras, Ditto, Chansey, Aerodactyl, Snorlax, Dragonite are very rare;
+otherwise evolution stage 1 / 2 / 3 = common / uncommon / rare, and single-stage species are rare.
+See the plan doc for the full list of open decisions.
 
-Join our community of developers creating universal apps.
+## Assets
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+No Pokémon artwork is included yet. Asset sourcing and licensing are an open decision.

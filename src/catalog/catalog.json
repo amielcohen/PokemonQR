@@ -1,0 +1,1764 @@
+{
+ "version": 1,
+ "rarityIsDraft": true,
+ "rarities": [
+  {
+   "id": "common",
+   "points": 1
+  },
+  {
+   "id": "uncommon",
+   "points": 2
+  },
+  {
+   "id": "rare",
+   "points": 5
+  },
+  {
+   "id": "very_rare",
+   "points": 10
+  },
+  {
+   "id": "legendary",
+   "points": 20
+  }
+ ],
+ "items": [
+  {
+   "id": "rare_candy",
+   "name": "Rare Candy",
+   "kind": "candy"
+  },
+  {
+   "id": "fire_stone",
+   "name": "Fire Stone",
+   "kind": "stone"
+  },
+  {
+   "id": "water_stone",
+   "name": "Water Stone",
+   "kind": "stone"
+  },
+  {
+   "id": "thunder_stone",
+   "name": "Thunder Stone",
+   "kind": "stone"
+  },
+  {
+   "id": "leaf_stone",
+   "name": "Leaf Stone",
+   "kind": "stone"
+  },
+  {
+   "id": "moon_stone",
+   "name": "Moon Stone",
+   "kind": "stone"
+  }
+ ],
+ "species": [
+  {
+   "id": 1,
+   "name": "Bulbasaur",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 2,
+   "name": "Ivysaur",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 3,
+   "name": "Venusaur",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 4,
+   "name": "Charmander",
+   "types": [
+    "fire"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 5,
+   "name": "Charmeleon",
+   "types": [
+    "fire"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 6,
+   "name": "Charizard",
+   "types": [
+    "fire",
+    "flying"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 7,
+   "name": "Squirtle",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 8,
+   "name": "Wartortle",
+   "types": [
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 9,
+   "name": "Blastoise",
+   "types": [
+    "water"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 10,
+   "name": "Caterpie",
+   "types": [
+    "bug"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 11,
+   "name": "Metapod",
+   "types": [
+    "bug"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 12,
+   "name": "Butterfree",
+   "types": [
+    "bug",
+    "flying"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 13,
+   "name": "Weedle",
+   "types": [
+    "bug",
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 14,
+   "name": "Kakuna",
+   "types": [
+    "bug",
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 15,
+   "name": "Beedrill",
+   "types": [
+    "bug",
+    "poison"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 16,
+   "name": "Pidgey",
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 17,
+   "name": "Pidgeotto",
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 18,
+   "name": "Pidgeot",
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 19,
+   "name": "Rattata",
+   "types": [
+    "normal"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 20,
+   "name": "Raticate",
+   "types": [
+    "normal"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 21,
+   "name": "Spearow",
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 22,
+   "name": "Fearow",
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 23,
+   "name": "Ekans",
+   "types": [
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 24,
+   "name": "Arbok",
+   "types": [
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 25,
+   "name": "Pikachu",
+   "types": [
+    "electric"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 26,
+   "name": "Raichu",
+   "types": [
+    "electric"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 27,
+   "name": "Sandshrew",
+   "types": [
+    "ground"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 28,
+   "name": "Sandslash",
+   "types": [
+    "ground"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 29,
+   "name": "Nidoran♀",
+   "types": [
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 30,
+   "name": "Nidorina",
+   "types": [
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 31,
+   "name": "Nidoqueen",
+   "types": [
+    "poison",
+    "ground"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 32,
+   "name": "Nidoran♂",
+   "types": [
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 33,
+   "name": "Nidorino",
+   "types": [
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 34,
+   "name": "Nidoking",
+   "types": [
+    "poison",
+    "ground"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 35,
+   "name": "Clefairy",
+   "types": [
+    "normal"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 36,
+   "name": "Clefable",
+   "types": [
+    "normal"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 37,
+   "name": "Vulpix",
+   "types": [
+    "fire"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 38,
+   "name": "Ninetales",
+   "types": [
+    "fire"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 39,
+   "name": "Jigglypuff",
+   "types": [
+    "normal"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 40,
+   "name": "Wigglytuff",
+   "types": [
+    "normal"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 41,
+   "name": "Zubat",
+   "types": [
+    "poison",
+    "flying"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 42,
+   "name": "Golbat",
+   "types": [
+    "poison",
+    "flying"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 43,
+   "name": "Oddish",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 44,
+   "name": "Gloom",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 45,
+   "name": "Vileplume",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 46,
+   "name": "Paras",
+   "types": [
+    "bug",
+    "grass"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 47,
+   "name": "Parasect",
+   "types": [
+    "bug",
+    "grass"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 48,
+   "name": "Venonat",
+   "types": [
+    "bug",
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 49,
+   "name": "Venomoth",
+   "types": [
+    "bug",
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 50,
+   "name": "Diglett",
+   "types": [
+    "ground"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 51,
+   "name": "Dugtrio",
+   "types": [
+    "ground"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 52,
+   "name": "Meowth",
+   "types": [
+    "normal"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 53,
+   "name": "Persian",
+   "types": [
+    "normal"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 54,
+   "name": "Psyduck",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 55,
+   "name": "Golduck",
+   "types": [
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 56,
+   "name": "Mankey",
+   "types": [
+    "fighting"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 57,
+   "name": "Primeape",
+   "types": [
+    "fighting"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 58,
+   "name": "Growlithe",
+   "types": [
+    "fire"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 59,
+   "name": "Arcanine",
+   "types": [
+    "fire"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 60,
+   "name": "Poliwag",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 61,
+   "name": "Poliwhirl",
+   "types": [
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 62,
+   "name": "Poliwrath",
+   "types": [
+    "water",
+    "fighting"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 63,
+   "name": "Abra",
+   "types": [
+    "psychic"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 64,
+   "name": "Kadabra",
+   "types": [
+    "psychic"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 65,
+   "name": "Alakazam",
+   "types": [
+    "psychic"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 66,
+   "name": "Machop",
+   "types": [
+    "fighting"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 67,
+   "name": "Machoke",
+   "types": [
+    "fighting"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 68,
+   "name": "Machamp",
+   "types": [
+    "fighting"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 69,
+   "name": "Bellsprout",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 70,
+   "name": "Weepinbell",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 71,
+   "name": "Victreebel",
+   "types": [
+    "grass",
+    "poison"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 72,
+   "name": "Tentacool",
+   "types": [
+    "water",
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 73,
+   "name": "Tentacruel",
+   "types": [
+    "water",
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 74,
+   "name": "Geodude",
+   "types": [
+    "rock",
+    "ground"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 75,
+   "name": "Graveler",
+   "types": [
+    "rock",
+    "ground"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 76,
+   "name": "Golem",
+   "types": [
+    "rock",
+    "ground"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 77,
+   "name": "Ponyta",
+   "types": [
+    "fire"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 78,
+   "name": "Rapidash",
+   "types": [
+    "fire"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 79,
+   "name": "Slowpoke",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 80,
+   "name": "Slowbro",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 81,
+   "name": "Magnemite",
+   "types": [
+    "electric"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 82,
+   "name": "Magneton",
+   "types": [
+    "electric"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 83,
+   "name": "Farfetch'd",
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 84,
+   "name": "Doduo",
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 85,
+   "name": "Dodrio",
+   "types": [
+    "normal",
+    "flying"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 86,
+   "name": "Seel",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 87,
+   "name": "Dewgong",
+   "types": [
+    "water",
+    "ice"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 88,
+   "name": "Grimer",
+   "types": [
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 89,
+   "name": "Muk",
+   "types": [
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 90,
+   "name": "Shellder",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 91,
+   "name": "Cloyster",
+   "types": [
+    "water",
+    "ice"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 92,
+   "name": "Gastly",
+   "types": [
+    "ghost",
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 93,
+   "name": "Haunter",
+   "types": [
+    "ghost",
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 94,
+   "name": "Gengar",
+   "types": [
+    "ghost",
+    "poison"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 95,
+   "name": "Onix",
+   "types": [
+    "rock",
+    "ground"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 96,
+   "name": "Drowzee",
+   "types": [
+    "psychic"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 97,
+   "name": "Hypno",
+   "types": [
+    "psychic"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 98,
+   "name": "Krabby",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 99,
+   "name": "Kingler",
+   "types": [
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 100,
+   "name": "Voltorb",
+   "types": [
+    "electric"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 101,
+   "name": "Electrode",
+   "types": [
+    "electric"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 102,
+   "name": "Exeggcute",
+   "types": [
+    "grass",
+    "psychic"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 103,
+   "name": "Exeggutor",
+   "types": [
+    "grass",
+    "psychic"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 104,
+   "name": "Cubone",
+   "types": [
+    "ground"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 105,
+   "name": "Marowak",
+   "types": [
+    "ground"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 106,
+   "name": "Hitmonlee",
+   "types": [
+    "fighting"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 107,
+   "name": "Hitmonchan",
+   "types": [
+    "fighting"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 108,
+   "name": "Lickitung",
+   "types": [
+    "normal"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 109,
+   "name": "Koffing",
+   "types": [
+    "poison"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 110,
+   "name": "Weezing",
+   "types": [
+    "poison"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 111,
+   "name": "Rhyhorn",
+   "types": [
+    "ground",
+    "rock"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 112,
+   "name": "Rhydon",
+   "types": [
+    "ground",
+    "rock"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 113,
+   "name": "Chansey",
+   "types": [
+    "normal"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 114,
+   "name": "Tangela",
+   "types": [
+    "grass"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 115,
+   "name": "Kangaskhan",
+   "types": [
+    "normal"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 116,
+   "name": "Horsea",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 117,
+   "name": "Seadra",
+   "types": [
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 118,
+   "name": "Goldeen",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 119,
+   "name": "Seaking",
+   "types": [
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 120,
+   "name": "Staryu",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 121,
+   "name": "Starmie",
+   "types": [
+    "water",
+    "psychic"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 122,
+   "name": "Mr. Mime",
+   "types": [
+    "psychic"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 123,
+   "name": "Scyther",
+   "types": [
+    "bug",
+    "flying"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 124,
+   "name": "Jynx",
+   "types": [
+    "ice",
+    "psychic"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 125,
+   "name": "Electabuzz",
+   "types": [
+    "electric"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 126,
+   "name": "Magmar",
+   "types": [
+    "fire"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 127,
+   "name": "Pinsir",
+   "types": [
+    "bug"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 128,
+   "name": "Tauros",
+   "types": [
+    "normal"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 129,
+   "name": "Magikarp",
+   "types": [
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 130,
+   "name": "Gyarados",
+   "types": [
+    "water",
+    "flying"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 131,
+   "name": "Lapras",
+   "types": [
+    "water",
+    "ice"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 132,
+   "name": "Ditto",
+   "types": [
+    "normal"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 133,
+   "name": "Eevee",
+   "types": [
+    "normal"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 134,
+   "name": "Vaporeon",
+   "types": [
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 135,
+   "name": "Jolteon",
+   "types": [
+    "electric"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 136,
+   "name": "Flareon",
+   "types": [
+    "fire"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 137,
+   "name": "Porygon",
+   "types": [
+    "normal"
+   ],
+   "rarity": "rare"
+  },
+  {
+   "id": 138,
+   "name": "Omanyte",
+   "types": [
+    "rock",
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 139,
+   "name": "Omastar",
+   "types": [
+    "rock",
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 140,
+   "name": "Kabuto",
+   "types": [
+    "rock",
+    "water"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 141,
+   "name": "Kabutops",
+   "types": [
+    "rock",
+    "water"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 142,
+   "name": "Aerodactyl",
+   "types": [
+    "rock",
+    "flying"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 143,
+   "name": "Snorlax",
+   "types": [
+    "normal"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 144,
+   "name": "Articuno",
+   "types": [
+    "ice",
+    "flying"
+   ],
+   "rarity": "legendary"
+  },
+  {
+   "id": 145,
+   "name": "Zapdos",
+   "types": [
+    "electric",
+    "flying"
+   ],
+   "rarity": "legendary"
+  },
+  {
+   "id": 146,
+   "name": "Moltres",
+   "types": [
+    "fire",
+    "flying"
+   ],
+   "rarity": "legendary"
+  },
+  {
+   "id": 147,
+   "name": "Dratini",
+   "types": [
+    "dragon"
+   ],
+   "rarity": "common"
+  },
+  {
+   "id": 148,
+   "name": "Dragonair",
+   "types": [
+    "dragon"
+   ],
+   "rarity": "uncommon"
+  },
+  {
+   "id": 149,
+   "name": "Dragonite",
+   "types": [
+    "dragon",
+    "flying"
+   ],
+   "rarity": "very_rare"
+  },
+  {
+   "id": 150,
+   "name": "Mewtwo",
+   "types": [
+    "psychic"
+   ],
+   "rarity": "legendary"
+  },
+  {
+   "id": 151,
+   "name": "Mew",
+   "types": [
+    "psychic"
+   ],
+   "rarity": "legendary"
+  }
+ ],
+ "evolutions": [
+  {
+   "from": 1,
+   "to": 2,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 10,
+   "to": 11,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 11,
+   "to": 12,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 14,
+   "to": 15,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 16,
+   "to": 17,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 17,
+   "to": 18,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 19,
+   "to": 20,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 21,
+   "to": 22,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 23,
+   "to": 24,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 25,
+   "to": 26,
+   "method": "stone",
+   "item": "thunder_stone"
+  },
+  {
+   "from": 27,
+   "to": 28,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 29,
+   "to": 30,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 30,
+   "to": 31,
+   "method": "stone",
+   "item": "moon_stone"
+  },
+  {
+   "from": 32,
+   "to": 33,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 33,
+   "to": 34,
+   "method": "stone",
+   "item": "moon_stone"
+  },
+  {
+   "from": 35,
+   "to": 36,
+   "method": "stone",
+   "item": "moon_stone"
+  },
+  {
+   "from": 37,
+   "to": 38,
+   "method": "stone",
+   "item": "fire_stone"
+  },
+  {
+   "from": 39,
+   "to": 40,
+   "method": "stone",
+   "item": "moon_stone"
+  },
+  {
+   "from": 41,
+   "to": 42,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 43,
+   "to": 44,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 44,
+   "to": 45,
+   "method": "stone",
+   "item": "leaf_stone"
+  },
+  {
+   "from": 46,
+   "to": 47,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 48,
+   "to": 49,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 50,
+   "to": 51,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 52,
+   "to": 53,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 54,
+   "to": 55,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 56,
+   "to": 57,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 58,
+   "to": 59,
+   "method": "stone",
+   "item": "fire_stone"
+  },
+  {
+   "from": 60,
+   "to": 61,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 61,
+   "to": 62,
+   "method": "stone",
+   "item": "water_stone"
+  },
+  {
+   "from": 63,
+   "to": 64,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 64,
+   "to": 65,
+   "method": "trade",
+   "item": null
+  },
+  {
+   "from": 66,
+   "to": 67,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 67,
+   "to": 68,
+   "method": "trade",
+   "item": null
+  },
+  {
+   "from": 69,
+   "to": 70,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 70,
+   "to": 71,
+   "method": "stone",
+   "item": "leaf_stone"
+  },
+  {
+   "from": 72,
+   "to": 73,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 74,
+   "to": 75,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 75,
+   "to": 76,
+   "method": "trade",
+   "item": null
+  },
+  {
+   "from": 77,
+   "to": 78,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 79,
+   "to": 80,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 81,
+   "to": 82,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 84,
+   "to": 85,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 86,
+   "to": 87,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 88,
+   "to": 89,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 90,
+   "to": 91,
+   "method": "stone",
+   "item": "water_stone"
+  },
+  {
+   "from": 92,
+   "to": 93,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 93,
+   "to": 94,
+   "method": "trade",
+   "item": null
+  },
+  {
+   "from": 96,
+   "to": 97,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 98,
+   "to": 99,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 100,
+   "to": 101,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 102,
+   "to": 103,
+   "method": "stone",
+   "item": "leaf_stone"
+  },
+  {
+   "from": 104,
+   "to": 105,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 109,
+   "to": 110,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 111,
+   "to": 112,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 116,
+   "to": 117,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 118,
+   "to": 119,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 120,
+   "to": 121,
+   "method": "stone",
+   "item": "water_stone"
+  },
+  {
+   "from": 129,
+   "to": 130,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 133,
+   "to": 134,
+   "method": "stone",
+   "item": "water_stone"
+  },
+  {
+   "from": 133,
+   "to": 135,
+   "method": "stone",
+   "item": "thunder_stone"
+  },
+  {
+   "from": 133,
+   "to": 136,
+   "method": "stone",
+   "item": "fire_stone"
+  },
+  {
+   "from": 138,
+   "to": 139,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 140,
+   "to": 141,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 147,
+   "to": 148,
+   "method": "candy",
+   "item": null
+  },
+  {
+   "from": 148,
+   "to": 149,
+   "method": "candy",
+   "item": null
+  }
+ ]
+}

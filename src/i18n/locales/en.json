@@ -1,0 +1,39 @@
+{
+  "appName": "Pokémon Treasure Hunt",
+  "signIn": {
+    "title": "Find. Catch. Trade.",
+    "subtitle": "Join a treasure hunt, scan hidden QR codes and complete your Pokédex.",
+    "google": "Continue with Google",
+    "error": "Sign-in failed. Check your connection and try again."
+  },
+  "home": {
+    "greeting": "Hi, {{name}}",
+    "managedGames": "Games I organize",
+    "joinedGames": "Games I play",
+    "history": "Ended games",
+    "empty": "Nothing here yet.",
+    "createGame": "Create a game",
+    "joinGame": "Join with a code",
+    "comingSoon": "Available in the next update."
+  },
+  "displayName": {
+    "title": "Choose a display name",
+    "hint": "Other players see this name on the leaderboard.",
+    "placeholder": "Display name",
+    "save": "Save",
+    "invalid": "Use 2 to 24 characters."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "english": "English",
+    "hebrew": "עברית",
+    "restartNote": "The app restarts to change layout direction.",
+    "signOut": "Sign out"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "offline": "No internet connection. Game actions need a connection."
+  }
+}
