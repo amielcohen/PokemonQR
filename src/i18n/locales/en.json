@@ -4,6 +4,7 @@
     "title": "Find. Catch. Trade.",
     "subtitle": "Join a treasure hunt, scan hidden QR codes and complete your Pokédex.",
     "google": "Continue with Google",
+    "test": "Test sign-in (no account)",
     "error": "Sign-in failed. Check your connection and try again."
   },
   "home": {
