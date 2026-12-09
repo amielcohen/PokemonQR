@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { signInWithGoogle } from '@/lib/auth';
+import { signInAsTester, signInWithGoogle, testLoginEnabled } from '@/lib/auth';
 import { colors, spacing } from '@/theme';
 
 export default function SignIn() {
@@ -11,11 +11,11 @@ export default function SignIn() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
 
-  const onPress = async () => {
+  const run = async (signIn: () => Promise<unknown>) => {
     setBusy(true);
     setError(false);
     try {
-      await signInWithGoogle();
+      await signIn();
     } catch {
       setError(true);
     } finally {
@@ -39,10 +39,19 @@ export default function SignIn() {
         <Pressable
           accessibilityRole="button"
           style={({ pressed }) => [styles.button, pressed && { opacity: 0.85 }]}
-          onPress={onPress}
+          onPress={() => run(signInWithGoogle)}
           disabled={busy}>
           {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>{t('signIn.google')}</Text>}
         </Pressable>
+        {testLoginEnabled && (
+          <Pressable
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.testButton, pressed && { opacity: 0.85 }]}
+            onPress={() => run(signInAsTester)}
+            disabled={busy}>
+            <Text style={styles.testButtonText}>{t('signIn.test')}</Text>
+          </Pressable>
+        )}
       </View>
     </SafeAreaView>
   );
@@ -64,4 +73,6 @@ const styles = StyleSheet.create({
   error: { color: colors.yellow, textAlign: 'center' },
   button: { backgroundColor: colors.navy, borderRadius: 14, paddingVertical: spacing(2), alignItems: 'center' },
   buttonText: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  testButton: { borderWidth: 2, borderColor: '#fff', borderRadius: 14, paddingVertical: spacing(1.5), alignItems: 'center' },
+  testButtonText: { color: '#fff', fontSize: 15, fontWeight: '600' },
 });

@@ -54,3 +54,16 @@ export async function signInWithGoogle(): Promise<'ok' | 'cancelled'> {
 }
 
 export const signOut = () => supabase.auth.signOut();
+
+/**
+ * Temporary test sign-in without a Google account: each call creates a new anonymous Supabase
+ * user, so one phone can play as several people (sign out, sign in again = new player).
+ * Shown in development builds, or anywhere with EXPO_PUBLIC_TEST_LOGIN=true. Needs
+ * "Allow anonymous sign-ins" enabled in Supabase (Authentication > Sign In / Providers).
+ */
+export const testLoginEnabled = __DEV__ || process.env.EXPO_PUBLIC_TEST_LOGIN === 'true';
+
+export async function signInAsTester(): Promise<void> {
+  const { error } = await supabase.auth.signInAnonymously();
+  if (error) throw error;
+}
